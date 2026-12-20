@@ -1,4 +1,4 @@
-namespace core;
+namespace business_orders_core;
 
 import std;
 

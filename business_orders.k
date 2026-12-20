@@ -1,7 +1,7 @@
 namespace business_orders;
 
 import std;
-import .internal.core;
+import .internal.business_orders_core;
 
 struct OrderState {
     status:   i64 = 0, // 0=CREATED, 1=PAID, 2=SHIPPED, 3=DELIVERED, 4=CANCELLED
@@ -24,7 +24,7 @@ fn transition(ord: OrderState&, event_seq: i64, next_status: i64) -> OrderTransi
     if event_seq <= ord.last_seq {
         return OrderTransition { ok: false, rc: 1, status: ord.status };
     }
-    if !core::allowed_edge(ord.status, next_status) {
+    if !business_orders_core::allowed_edge(ord.status, next_status) {
         return OrderTransition { ok: false, rc: 2, status: ord.status };
     }
     ord.status = next_status;
