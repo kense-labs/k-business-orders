@@ -1,0 +1,8 @@
+{
+  "scope": "订单生命周期有限状态机 (CREATED/PAID/SHIPPED/DELIVERED/CANCELLED)，带事件号幂等防重放，禁止非法跳级或终态回滚。",
+  "domain": "合法与非法状态迁移及重放事件序号共 16 组订单状态机验证。",
+  "mutant": [
+    "    if event_seq <= ord.last_seq {",
+    "    if event_seq < ord.last_seq {"
+  ]
+}
