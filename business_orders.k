@@ -14,13 +14,13 @@ struct OrderTransition {
     status: i64  = 0,
 }
 
-fn orders_diagnostic(rc: i64) -> const u8[:] {
+inline fn orders_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "replayed_order_event_seq"; }
     return "illegal_order_state_transition";
 }
 
-fn transition(ord: OrderState&, event_seq: i64, next_status: i64) -> OrderTransition {
+inline fn transition(ord: OrderState&, event_seq: i64, next_status: i64) -> OrderTransition {
     if event_seq <= ord.last_seq {
         return OrderTransition { ok: false, rc: 1, status: ord.status };
     }
